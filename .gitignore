@@ -1,0 +1,35 @@
+# Confidential data & prompt
+data/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.vtt
+*.srt
+*.pdf
+BUILD_PROMPT.md
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Caches, outputs, models, temp
+.cache/
+cache/
+outputs/
+tmp/
+models/*.onnx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/

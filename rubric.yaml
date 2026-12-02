@@ -1,0 +1,69 @@
+version: 1
+thresholds:
+  poor_below: 50.0
+  average_below: 65.0
+  good_below: 80.0
+
+criteria:
+  - id: opening
+    name: Opening & Rapport
+    weight: 20
+    description: Greets students warmly, builds rapport, and gives new joiners time to introduce themselves.
+    anchors:
+      0: Starts teaching cold without greeting or rapport.
+      2: Greets students with a brief introduction, minimal rapport.
+      4: Warm rapport; new joiners introduce themselves comfortably.
+
+  - id: warmth
+    name: Warmth & Energy
+    weight: 20
+    description: Pleasant, encouraging, and energetic communication throughout the class.
+    anchors:
+      0: Flat, monotone, or discouraging tone.
+      2: Polite but uneven energy or limited encouragement.
+      4: Energetic, pleasant, and encouraging throughout.
+
+  - id: inclusion
+    name: Student Inclusion
+    weight: 20
+    description: Calls on students individually by name, checks with everyone, and follows up.
+    anchors:
+      0: Lectures to the group with little or no individual attention.
+      2: Some students called on individually.
+      4: Everyone asked individually with meaningful follow-up.
+
+  - id: teaching
+    name: Teaching & Engagement
+    weight: 15
+    description: Clear explanations, checks for understanding, and uses interactive activities or topic-related media.
+    anchors:
+      0: Confusing explanations or unengaging delivery.
+      2: Clear explanations but mostly passive.
+      4: Clear, checks understanding, uses activities or topic-related videos.
+
+  - id: closing
+    name: Closing & Homework
+    weight: 10
+    description: Summarizes key points, assigns or reviews homework, and closes warmly.
+    anchors:
+      0: Stops abruptly without recap or closing.
+      2: Includes either a recap or homework.
+      4: Recap, homework, and a warm goodbye.
+
+  - id: visual
+    name: Visual Presentation
+    weight: 10
+    description: Tutor face clearly visible, good lighting, and clean 8x8 background.
+    anchors:
+      0: Camera off or face unseen.
+      2: Face visible but with lighting or background issues.
+      4: Face clear, good lighting, clean 8x8 background.
+
+  - id: technical
+    name: Technical & Audio Quality
+    weight: 5
+    description: Clear audio and video with minimal disruptions.
+    anchors:
+      0: Repeated audio/video disruptions.
+      2: Minor technical problems.
+      4: No noticeable technical problems.
