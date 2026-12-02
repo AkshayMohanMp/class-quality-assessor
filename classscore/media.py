@@ -86,7 +86,7 @@ def extract_single_frame(
     timestamp_sec: float,
     out_jpg: Path | str,
     width: int = 1280,
-    timeout_sec: int = 30,
+    timeout_sec: int = 45,
 ) -> Path | None:
     """Seek and extract a single JPEG frame at timestamp_sec."""
     out_path = Path(out_jpg)
@@ -109,7 +109,10 @@ def extract_single_frame(
         "4",
         str(out_path),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec, check=False)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec, check=False)
+    except subprocess.TimeoutExpired:
+        return None
     if proc.returncode == 0 and out_path.is_file() and out_path.stat().st_size > 0:
         return out_path
     return None

@@ -328,8 +328,10 @@ def run_judge(
             try:
                 outputs.append(fut.result())
             except Exception as exc:
-                logger.warning("Judge run failed (%s): %s", provider, type(exc).__name__)
-                warnings.append(f"Judge run error ({type(exc).__name__}).")
+                code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                detail = f"{type(exc).__name__} {code}".strip() if code else type(exc).__name__
+                logger.warning("Judge run failed (%s): %s", provider, detail)
+                warnings.append(f"Judge run error ({detail}).")
 
     if not outputs:
         warnings.append("All external AI judge runs failed; fell back to rule-based, limited assessment.")
