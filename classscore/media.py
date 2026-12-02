@@ -120,24 +120,33 @@ def extract_sampled_frames(
     duration_sec: float,
     out_dir: Path | str,
     interval_sec: float = 20.0,
-    max_workers: int = 4,
+    max_workers: int = 2,
+    max_frames: int = 36,
+    width: int = 640,
 ) -> list[tuple[float, Path]]:
-    """Extract one frame every `interval_sec` seconds in parallel."""
+    """Extract representative frames across the recording without overloading low-CPU hosts."""
     out_root = Path(out_dir)
     out_root.mkdir(parents=True, exist_ok=True)
     if duration_sec <= 0:
         return []
 
+    effective_interval = max(interval_sec, duration_sec / float(max(1, max_frames)))
     timestamps: list[float] = []
     t = min(2.0, duration_sec * 0.1)
-    while t < duration_sec:
+    while t < duration_sec and len(timestamps) < max_frames:
         timestamps.append(round(t, 2))
-        t += interval_sec
+        t += effective_interval
 
     results: list[tuple[float, Path]] = []
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         future_map = {
-            pool.submit(extract_single_frame, video_path, ts, out_root / f"frame_{idx:04d}.jpg"): ts
+            pool.submit(
+                extract_single_frame,
+                video_path,
+                ts,
+                out_root / f"frame_{idx:04d}.jpg",
+                width=width,
+            ): ts
             for idx, ts in enumerate(timestamps)
         }
         for fut in as_completed(future_map):
